@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lisa of BLACKPINK - Ultimate Fan Page</title>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/babel-standalone@7.22.9/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Avenir', sans-serif; background: #000; color: #fff; overflow-x: hidden; }
+    .custom-cursor { position: absolute; width: 20px; height: 20px; background: rgba(255, 105, 180, 0.5); border-radius: 50%; pointer-events: none; z-index: 9999; }
+    .glitch { animation: glitch 1s linear infinite; }
+    @keyframes glitch {
+      2%, 64% { transform: translate(2px, 0) skew(0deg); }
+      4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+      62% { transform: translate(0, 0) skew(5deg); }
+    }
+    .photo-card { transition: transform 0.3s ease, box-shadow 0.3s ease; perspective: 1000px; }
+    .photo-card:hover { transform: translateZ(20px) scale(1.05); box-shadow: 0 10px 20px rgba(255, 105, 180, 0.5); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const App = () => {
+      const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
+
+      useEffect(() => {
+        const updateCursor = (e) => {
+          setCursorPosition({ x: e.clientX, y: e.clientY });
+        };
+        window.addEventListener('mousemove', updateCursor);
+        gsap.to('.hero-text', { duration: 2, y: 0, opacity: 1, ease: 'power2.out' });
+        return () => window.removeEventListener('mousemove', updateCursor);
+      }, []);
+
+      return (
+        <div className="relative min-h-screen bg-black">
+          {/* Custom Cursor */}
+          <div
+            className="custom-cursor"
+            style={{ left: cursorPosition.x - 10, top: cursorPosition.y - 10 }}
+          ></div>
+
+          {/* Hero Section */}
+          <section className="relative h-screen">
+            <video
+              className="absolute inset-0 w-full h-full object-cover opacity-50"
+              src="https://lalisaphotos.sosugary.com/videos/lisa-performance.mp4"
+              autoPlay
+              loop
+              muted
+            ></video>
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <h1 className="text-6xl md:text-8xl font-bold text-pink-300 glitch">
+                LALISA MANOBAL
+              </h1>
+              <p className="text-xl md:text-2xl text-white mt-4 hero-text opacity-0 translate-y-10">
+                Main Dancer, Rapper, Fashion Icon
+              </p>
+            </div>
+          </section>
+
+          {/* Music Player */}
+          <section className="py-16 bg-gradient-to-r from-pink-500 to-black">
+            <h2 className="text-4xl font-bold text-center text-white mb-8">Lisa's Hits</h2>
+            <div className="max-w-4xl mx-auto">
+              <iframe
+                src="https://open.spotify.com/embed/artist/5qU2nYV3mB5C3W06pmTW8Q"
+                width="100%"
+                height="380"
+                frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              ></iframe>
+            </div>
+          </section>
+
+          {/* Video Gallery */}
+          <section className="py-16 bg-black">
+            <h2 className="text-4xl font-bold text-center text-pink-300 mb-8">Video Gallery</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
+              {[
+                { title: "Lalisa MV", url: "https://www.youtube.com/embed/awkkyBH2zEo" },
+                { title: "Money MV", url: "https://www.youtube.com/embed/dNCWe_6HAM8" },
+                { title: "Rockstar MV", url: "https://www.youtube.com/embed/N6C86V25EdQ" },
+              ].map((video, index) => (
+                <div key={index} className="relative">
+                  <iframe
+                    className="w-full h-64 rounded-lg"
+                    src={video.url}
+                    title={video.title}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  ></iframe>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Photo Gallery */}
+          <section className="py-16 bg-gradient-to-r from-black to-pink-900">
+            <h2 className="text-4xl font-bold text-center text-white mb-8">Photo Gallery</h2>
+            <div className="columns-2 md:columns-3 gap-4 max-w-6xl mx-auto px-4">
+              {[
+                "https://lalisaphotos.sosugary.com/images/lisa-coachella.jpg",
+                "https://lalisaphotos.sosugary.com/images/lisa-fashion.jpg",
+                "https://lalisaphotos.sosugary.com/images/lisa-rockstar.jpg",
+                "https://lalisaphotos.sosugary.com/images/lisa-stage.jpg",
+                "https://lalisaphotos.sosugary.com/images/lisa-bulgari.jpg",
+              ].map((src, index) => (
+                <div key={index} className="photo-card mb-4 break-inside-avoid">
+                  <img
+                    src={src}
+                    alt={`Lisa ${index + 1}`}
+                    className="w-full rounded-lg shadow-lg transform transition-transform"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Portfolio Section */}
+          <section className="py-16 bg-black text-center">
+            <h2 className="text-4xl font-bold text-pink-300 mb-8">About the Developer</h2>
+            <p className="text-lg text-white max-w-2xl mx-auto">
+              This fan page was crafted by [Your Name], a passionate web developer showcasing skills in React, Tailwind CSS, and creative design. Check out my <a href="https://yourportfolio.com" className="text-pink-300 underline">portfolio</a> for more innovative projects!
+            </p>
+          </section>
+
+          {/* Footer */}
+          <footer className="py-8 bg-pink-900 text-center text-white">
+            <p>© 2025 Lisa Fan Page. All rights reserved.</p>
+            <p>Follow Lisa on <a href="https://www.instagram.com/lalalalisa_m" className="text-pink-300">Instagram</a> | <a href="https://www.youtube.com/c/LilifilmOfficial" className="text-pink-300">YouTube</a></p>
+          </footer>
+        </div>
+      );
+    };
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+</body>
+</html>
